@@ -1,37 +1,32 @@
 {
-  "name": "unique-egyan",
-  "version": "0.1.0",
+  "name": "unique-egyan-mern",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "client": "vite",
+    "server": "cd server && npm run dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "cd server && npm start",
+    "install:all": "npm install && cd server && npm install"
   },
   "dependencies": {
     "axios": "^1.16.0",
-    "bcryptjs": "^3.0.3",
-    "cloudinary": "^2.10.0",
     "framer-motion": "^12.38.0",
     "lucide-react": "^0.477.0",
-    "mongoose": "^9.6.1",
-    "next": "16.2.4",
-    "next-auth": "^4.24.14",
-    "next-themes": "^0.4.6",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/bcryptjs": "^2.4.6",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@tailwindcss/vite": "^4.2.4",
+    "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.5.0",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.4",
+    "concurrently": "^9.1.2",
     "postcss": "^8.5.14",
     "tailwindcss": "^4.2.4",
-    "typescript": "^5"
+    "vite": "^6.0.0"
   }
 }
